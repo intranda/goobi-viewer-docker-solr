@@ -36,7 +36,7 @@
 
 <!-- PLEASE ADD A CHECKBOX IN THE TICKET TO REMEMBER TO UPDATE THIS FILE IN THE
      GOOBI-VIEWER-DOCKER-SOLR REPOSITORY AS WELL -->
-<schema name="goobi_viewer-20260227" version="1.7">
+<schema name="goobi_viewer-20260903" version="1.7">
 
 
 
@@ -226,6 +226,10 @@
 	<dynamicField name="IMAGEURL_*" type="string" indexed="true" stored="true" />
 	<dynamicField name="*_UNTOKENIZED" type="text_untokenized" indexed="true" stored="true" multiValued="true" />
 	<dynamicField name="MD_*" type="text_general_rev" indexed="true" stored="true" multiValued="true" />
+	<!-- BOOST_*: norm-free copies of MD_* fields for relevance boosting (populated via copyField below). Same analyzer as
+	     MD_* so boost queries match consistently, but omitNorms="true" removes the BM25 field-length bias. Not stored;
+	     multiValued to accept the copyField from the multiValued MD_* source. Boost against e.g. BOOST_TITLE. -->
+	<dynamicField name="BOOST_*" type="text_general_rev" indexed="true" stored="false" multiValued="true" omitNorms="true" />
 	<dynamicField name="MDNUM_*" type="plong" indexed="true" stored="true" />
 	<dynamicField name="MD2_*" type="text_general_rev" indexed="true" stored="true" multiValued="true" />
     <dynamicField name="DATE_*" type="date" indexed="true" stored="true" />
@@ -259,6 +263,7 @@
 	<copyField source="DOCSTRCT_*" dest="FACET_DOCSTRCT_*" />
 	<copyField source="YEAR" dest="FACET_YEAR" />
 	<copyField source="MD_*" dest="FACET_*" maxChars="10000" />
+	<copyField source="MD_*" dest="BOOST_*" />
 	<copyField source="MD2_*" dest="FACET_MD2_*" maxChars="10000" />
     <copyField source="MDNUM_*" dest="FACET_MDNUM_*" />
 	<copyField source="NE_*" dest="FACET_NE_*" maxChars="10000" />

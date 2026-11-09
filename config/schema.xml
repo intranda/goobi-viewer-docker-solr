@@ -36,7 +36,7 @@
 
 <!-- PLEASE ADD A CHECKBOX IN THE TICKET TO REMEMBER TO UPDATE THIS FILE IN THE
      GOOBI-VIEWER-DOCKER-SOLR REPOSITORY AS WELL -->
-<schema name="goobi_viewer-20260903" version="1.7">
+<schema name="goobi_viewer-20261114" version="1.7">
 
 
 
@@ -156,6 +156,7 @@
 	<field name="IDDOC_EVENTOWNER" type="string" indexed="true" stored="true" />
 	<field name="IDDOC_IMAGEOWNER" type="string" indexed="true" stored="true" />
 	<field name="IDDOC_OWNER" type="string" indexed="true" stored="true" />
+	<field name="IDDOC_OWNERS" type="string" indexed="true" stored="true" multiValued="true" />
 	<field name="IDDOC_PARENT" type="string" indexed="true" stored="true" />
 	<field name="IDDOC_TOPSTRUCT" type="string" indexed="true" stored="true" />
 	<field name="IMAGEURL" type="string" indexed="true" stored="true" />

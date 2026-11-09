@@ -205,6 +205,16 @@
 	<field name="UGCTERMS" type="search_field_rev" indexed="true" stored="true" />
 	<field name="UGCTYPE" type="string" indexed="true" stored="true" />
 	<field name="UGCCOORDS" type="string" indexed="true" stored="true" />
+
+	<!-- Annotations (replace UGC) -->
+	<field name="ANNOTATION_ID" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_STATUS" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_MOTIVATION" type="string" indexed="true" stored="true" multiValued="true" />
+	<field name="ANNOTATION_GENERATOR" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_CREATOR" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_TEXT" type="search_field_rev" indexed="true" stored="true" />
+	<field name="ANNOTATION_COORDS" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_JSON" type="string" indexed="false" stored="true" docValues="false" />
 	<!-- URN: docstruct URN; also used in deleted docs, so do not change the field type! -->
 	<field name="URN" type="string" indexed="true" stored="true" />
 	<field name="WIDTH" type="pint" indexed="true" stored="true" />

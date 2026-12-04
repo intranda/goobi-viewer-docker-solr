@@ -212,6 +212,9 @@
 	<field name="ANNOTATION_MOTIVATION" type="string" indexed="true" stored="true" multiValued="true" />
 	<field name="ANNOTATION_GENERATOR" type="string" indexed="true" stored="true" />
 	<field name="ANNOTATION_CREATOR" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_CREATOR_ID" type="plong" indexed="true" stored="true" />
+	<field name="ANNOTATION_CAMPAIGN_ID" type="plong" indexed="true" stored="true" />
+	<field name="ANNOTATION_QUESTION_ID" type="plong" indexed="true" stored="true" />
 	<field name="ANNOTATION_TEXT" type="search_field_rev" indexed="true" stored="true" />
 	<field name="ANNOTATION_COORDS" type="string" indexed="true" stored="true" />
 	<field name="ANNOTATION_JSON" type="string" indexed="false" stored="true" docValues="false" />

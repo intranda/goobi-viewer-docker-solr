@@ -36,7 +36,7 @@
 
 <!-- PLEASE ADD A CHECKBOX IN THE TICKET TO REMEMBER TO UPDATE THIS FILE IN THE
      GOOBI-VIEWER-DOCKER-SOLR REPOSITORY AS WELL -->
-<schema name="goobi_viewer-20260227" version="1.7">
+<schema name="goobi_viewer-20260903" version="1.7">
 
 
 
@@ -205,6 +205,19 @@
 	<field name="UGCTERMS" type="search_field_rev" indexed="true" stored="true" />
 	<field name="UGCTYPE" type="string" indexed="true" stored="true" />
 	<field name="UGCCOORDS" type="string" indexed="true" stored="true" />
+
+	<!-- Annotations (replace UGC) -->
+	<field name="ANNOTATION_ID" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_STATUS" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_MOTIVATION" type="string" indexed="true" stored="true" multiValued="true" />
+	<field name="ANNOTATION_GENERATOR" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_CREATOR" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_CREATOR_ID" type="plong" indexed="true" stored="true" />
+	<field name="ANNOTATION_CAMPAIGN_ID" type="plong" indexed="true" stored="true" />
+	<field name="ANNOTATION_QUESTION_ID" type="plong" indexed="true" stored="true" />
+	<field name="ANNOTATION_TEXT" type="search_field_rev" indexed="true" stored="true" />
+	<field name="ANNOTATION_COORDS" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_JSON" type="string" indexed="false" stored="true" docValues="false" />
 	<!-- URN: docstruct URN; also used in deleted docs, so do not change the field type! -->
 	<field name="URN" type="string" indexed="true" stored="true" />
 	<field name="WIDTH" type="pint" indexed="true" stored="true" />
@@ -226,6 +239,10 @@
 	<dynamicField name="IMAGEURL_*" type="string" indexed="true" stored="true" />
 	<dynamicField name="*_UNTOKENIZED" type="text_untokenized" indexed="true" stored="true" multiValued="true" />
 	<dynamicField name="MD_*" type="text_general_rev" indexed="true" stored="true" multiValued="true" />
+	<!-- BOOST_*: norm-free copies of MD_* fields for relevance boosting (populated via copyField below). Same analyzer as
+	     MD_* so boost queries match consistently, but omitNorms="true" removes the BM25 field-length bias. Not stored;
+	     multiValued to accept the copyField from the multiValued MD_* source. Boost against e.g. BOOST_TITLE. -->
+	<dynamicField name="BOOST_*" type="text_general_rev" indexed="true" stored="false" multiValued="true" omitNorms="true" />
 	<dynamicField name="MDNUM_*" type="plong" indexed="true" stored="true" />
 	<dynamicField name="MD2_*" type="text_general_rev" indexed="true" stored="true" multiValued="true" />
     <dynamicField name="DATE_*" type="date" indexed="true" stored="true" />
@@ -259,6 +276,7 @@
 	<copyField source="DOCSTRCT_*" dest="FACET_DOCSTRCT_*" />
 	<copyField source="YEAR" dest="FACET_YEAR" />
 	<copyField source="MD_*" dest="FACET_*" maxChars="10000" />
+	<copyField source="MD_*" dest="BOOST_*" />
 	<copyField source="MD2_*" dest="FACET_MD2_*" maxChars="10000" />
     <copyField source="MDNUM_*" dest="FACET_MDNUM_*" />
 	<copyField source="NE_*" dest="FACET_NE_*" maxChars="10000" />

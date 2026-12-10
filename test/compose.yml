@@ -1,0 +1,15 @@
+# Smoke test setup for both start modes of the image; used by run-tests.sh.
+services:
+  solr:
+    image: ${SOLR_TEST_IMAGE:-gvsolr-test}
+    environment:
+      ZK_HOST: ${ZK_HOST:-}
+      SOLR_HEAP: 512m
+    ports:
+      - "127.0.0.1::8983"
+    tmpfs:
+      - /var/solr
+
+  zookeeper:
+    image: zookeeper:3.9.3
+    profiles: ["cloud"]

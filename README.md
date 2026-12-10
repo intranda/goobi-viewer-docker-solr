@@ -36,6 +36,19 @@ volumes:
   persistent-zookeeper-data-volume:
 ```
 
+## Standalone mode (development and tests)
+Without `ZK_HOST` the image starts a plain Solr without ZooKeeper and creates a single core `current` with the Goobi viewer configset:
+```yml
+services:
+  solr:
+    image: ghcr.io/intranda/goobi-viewer-docker-solr
+    ports:
+      - 127.0.0.1:8983:8983
+```
+The core is then available at `http://localhost:8983/solr/current`. This mode is meant for development and automated tests; use SolrCloud with ZooKeeper (above) for production.
+
+`test/run-tests.sh` builds the image and checks both modes.
+
 ## Schema update instructions
 - Make changes to the `config/schema.xml` as required.
 

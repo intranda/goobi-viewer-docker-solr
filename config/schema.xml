@@ -36,7 +36,7 @@
 
 <!-- PLEASE ADD A CHECKBOX IN THE TICKET TO REMEMBER TO UPDATE THIS FILE IN THE
      GOOBI-VIEWER-DOCKER-SOLR REPOSITORY AS WELL -->
-<schema name="goobi_viewer-20240626" version="1.6">
+<schema name="goobi_viewer-20261114" version="1.7">
 
 
 
@@ -125,15 +125,15 @@
 	<field name="ACCESSCONDITION" type="string" indexed="true" stored="true" multiValued="true" />
 	<field name="ALLEGROID" type="string" indexed="true" stored="true" />
 	<field name="ALTO" type="string" indexed="false" stored="true" />
-	<field name="CENTURY" type="tlong" indexed="true" stored="true" multiValued="true" />
+	<field name="CENTURY" type="plong" indexed="true" stored="true" multiValued="true" />
 	<field name="COLORSPACE" type="string" indexed="false" stored="true" />
 	<field name="CURRENTNO" type="string" indexed="true" stored="true" />
-	<field name="CURRENTNOSORT" type="tlong" indexed="true" stored="true" />
+	<field name="CURRENTNOSORT" type="plong" indexed="true" stored="true" />
 	<field name="DATAREPOSITORY" type="string" indexed="true" stored="true" />
-	<field name="DATECREATED" type="tlong" indexed="true" stored="true" />
-	<field name="DATEDELETED" type="tlong" indexed="true" stored="true" />
-    <field name="DATEINDEXED" type="tlong" indexed="true" stored="true" multiValued="true" />
-	<field name="DATEUPDATED" type="tlong" indexed="true" stored="true" multiValued="true" />
+	<field name="DATECREATED" type="plong" indexed="true" stored="true" />
+	<field name="DATEDELETED" type="plong" indexed="true" stored="true" />
+    <field name="DATEINDEXED" type="plong" indexed="true" stored="true" multiValued="true" />
+	<field name="DATEUPDATED" type="plong" indexed="true" stored="true" multiValued="true" />
 	<field name="DC" type="string" indexed="true" stored="true" multiValued="true" />
 	<field name="DEFAULT" type="search_field_rev" indexed="true" stored="true" />
 	<field name="DMDID" type="string" indexed="true" stored="false" />
@@ -151,11 +151,12 @@
 	<field name="FULLTEXTAVAILABLE" type="boolean" indexed="true" stored="true" />
 	<field name="GROUPFIELD" type="string" indexed="true" stored="true" required="false" />
 	<field name="GROUPTYPE" type="string" indexed="true" stored="true" />
-	<field name="HEIGHT" type="tint" indexed="true" stored="true" />
+	<field name="HEIGHT" type="pint" indexed="true" stored="true" />
 	<field name="IDDOC" type="string" indexed="true" stored="true" required="true" />
 	<field name="IDDOC_EVENTOWNER" type="string" indexed="true" stored="true" />
 	<field name="IDDOC_IMAGEOWNER" type="string" indexed="true" stored="true" />
 	<field name="IDDOC_OWNER" type="string" indexed="true" stored="true" />
+	<field name="IDDOC_OWNERS" type="string" indexed="true" stored="true" multiValued="true" />
 	<field name="IDDOC_PARENT" type="string" indexed="true" stored="true" />
 	<field name="IDDOC_TOPSTRUCT" type="string" indexed="true" stored="true" />
 	<field name="IMAGEURL" type="string" indexed="true" stored="true" />
@@ -170,12 +171,12 @@
 	<field name="LOGID" type="string" indexed="true" stored="true" />
 	<field name="METADATATYPE" type="string" indexed="true" stored="true" />
 	<field name="MIMETYPE" type="string" indexed="true" stored="true" />
-    <field name="MONTHDAY" type="tlong" indexed="true" stored="true" multiValued="true" />
+    <field name="MONTHDAY" type="plong" indexed="true" stored="true" multiValued="true" />
 	<field name="NORMDATATERMS" type="search_field_rev" indexed="true" stored="true" />
-	<field name="NUMPAGES" type="tint" indexed="true" stored="true" />
-	<field name="NUMVOLUMES" type="tlong" indexed="true" stored="true" />
+	<field name="NUMPAGES" type="pint" indexed="true" stored="true" />
+	<field name="NUMVOLUMES" type="plong" indexed="true" stored="true" />
 	<field name="OPACURL" type="string" indexed="true" stored="true" />
-	<field name="ORDER" type="tint" indexed="true" stored="true" />
+	<field name="ORDER" type="pint" indexed="true" stored="true" />
 	<field name="ORDERLABEL" type="string" indexed="true" stored="true" />
 	<field name="ORDERLABELFIRST" type="string" indexed="true" stored="true" />
 	<field name="ORDERLABELLAST" type="string" indexed="true" stored="true" />
@@ -193,9 +194,6 @@
 	<field name="PARTNERID" type="string" indexed="true" stored="true" />
 	<field name="PHYSID" type="string" indexed="true" stored="true" />
 	<field name="PI" type="string" indexed="true" stored="true" />
-	<field name="PI_ANCHOR" type="string" indexed="true" stored="true" />
-	<field name="PI_PARENT" type="string" indexed="true" stored="true" />
-	<field name="PI_TOPSTRUCT" type="string" indexed="true" stored="true" />
 	<field name="SORTINGTITLE" type="string" indexed="true" stored="false" />
 	<field name="SOURCEDOCFORMAT" type="string" indexed="true" stored="true" />
 	<field name="SUPERDEFAULT" type="search_field_rev" indexed="true" stored="false" multiValued="true" />
@@ -203,19 +201,32 @@
     <field name="SUPERUGCTERMS" type="text_general_rev" indexed="true" stored="false" multiValued="true" />
 	<field name="THUMBNAIL" type="string" indexed="true" stored="true" />
 	<field name="THUMBNAILREPRESENT" type="string" indexed="true" stored="true" />
-	<field name="THUMBPAGENO" type="tint" indexed="true" stored="true" />
+	<field name="THUMBPAGENO" type="pint" indexed="true" stored="true" />
 	<field name="THUMBPAGENOLABEL" type="string" indexed="true" stored="true" />
 	<field name="UGCTERMS" type="search_field_rev" indexed="true" stored="true" />
 	<field name="UGCTYPE" type="string" indexed="true" stored="true" />
 	<field name="UGCCOORDS" type="string" indexed="true" stored="true" />
+
+	<!-- Annotations (replace UGC) -->
+	<field name="ANNOTATION_ID" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_STATUS" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_MOTIVATION" type="string" indexed="true" stored="true" multiValued="true" />
+	<field name="ANNOTATION_GENERATOR" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_CREATOR" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_CREATOR_ID" type="plong" indexed="true" stored="true" />
+	<field name="ANNOTATION_CAMPAIGN_ID" type="plong" indexed="true" stored="true" />
+	<field name="ANNOTATION_QUESTION_ID" type="plong" indexed="true" stored="true" />
+	<field name="ANNOTATION_TEXT" type="search_field_rev" indexed="true" stored="true" />
+	<field name="ANNOTATION_COORDS" type="string" indexed="true" stored="true" />
+	<field name="ANNOTATION_JSON" type="string" indexed="false" stored="true" docValues="false" />
 	<!-- URN: docstruct URN; also used in deleted docs, so do not change the field type! -->
 	<field name="URN" type="string" indexed="true" stored="true" />
-	<field name="WIDTH" type="tint" indexed="true" stored="true" />
+	<field name="WIDTH" type="pint" indexed="true" stored="true" />
 	<!-- WORDCOORDS: DEPRECATED -->
 	<field name="WORDCOORDS" type="string" indexed="false" stored="true" />
-	<field name="YEAR" type="tlong" indexed="true" stored="true" multiValued="true" />
-	<field name="YEARMONTH" type="tlong" indexed="true" stored="true" multiValued="true" />
-	<field name="YEARMONTHDAY" type="tlong" indexed="true" stored="true" multiValued="true" />
+	<field name="YEAR" type="plong" indexed="true" stored="true" multiValued="true" />
+	<field name="YEARMONTH" type="plong" indexed="true" stored="true" multiValued="true" />
+	<field name="YEARMONTHDAY" type="plong" indexed="true" stored="true" multiValued="true" />
 
 
 
@@ -229,15 +240,19 @@
 	<dynamicField name="IMAGEURL_*" type="string" indexed="true" stored="true" />
 	<dynamicField name="*_UNTOKENIZED" type="text_untokenized" indexed="true" stored="true" multiValued="true" />
 	<dynamicField name="MD_*" type="text_general_rev" indexed="true" stored="true" multiValued="true" />
-	<dynamicField name="MDNUM_*" type="tlong" indexed="true" stored="true" />
+	<!-- BOOST_*: norm-free copies of MD_* fields for relevance boosting (populated via copyField below). Same analyzer as
+	     MD_* so boost queries match consistently, but omitNorms="true" removes the BM25 field-length bias. Not stored;
+	     multiValued to accept the copyField from the multiValued MD_* source. Boost against e.g. BOOST_TITLE. -->
+	<dynamicField name="BOOST_*" type="text_general_rev" indexed="true" stored="false" multiValued="true" omitNorms="true" />
+	<dynamicField name="MDNUM_*" type="plong" indexed="true" stored="true" />
 	<dynamicField name="MD2_*" type="text_general_rev" indexed="true" stored="true" multiValued="true" />
     <dynamicField name="DATE_*" type="date" indexed="true" stored="true" />
 	<dynamicField name="SORT_*" type="sort_de" indexed="true" stored="true" docValues="true" multiValued="false" />
-	<dynamicField name="SORTNUM_*" type="tlong" indexed="false" stored="true" docValues="true" multiValued="false" />
+	<dynamicField name="SORTNUM_*" type="plong" indexed="false" stored="true" docValues="true" multiValued="false" />
 	<dynamicField name="FACET_*" type="string" indexed="false" stored="false" docValues="true" multiValued="true" />
 	<dynamicField name="NORM_*" type="text_general_rev" indexed="true" stored="true" multiValued="true" />
 	<dynamicField name="GROUPID_*" type="string" indexed="true" stored="true" />
-	<dynamicField name="GROUPORDER_*" type="tint" indexed="true" stored="true" />
+	<dynamicField name="GROUPORDER_*" type="pint" indexed="true" stored="true" />
 	<dynamicField name="NE_*" type="preanalyzed" indexed="true" stored="true" multiValued="true" />
 	<dynamicField name="BOOL_*" type="boolean" indexed="true" stored="true" />
     <dynamicField name="DOCSTRCT_*" type="string" indexed="true" stored="true" />
@@ -245,6 +260,8 @@
     <dynamicField name="WKT_*" type="location_rpt" indexed="true" stored="true" multiValued="true" />
     <dynamicField name="SEARCHTERMS_*" type="search_field_rev" indexed="true" stored="true" />
     <dynamicField name="SUPERSEARCHTERMS_*" type="search_field_rev" indexed="true" stored="true" multiValued="true" />
+    <dynamicField name="ID_*" type="text_untokenized" indexed="true" stored="true" />
+    <dynamicField name="PI_*" type="string" indexed="true" stored="true" />
 
 	<dynamicField name="random_*" type="random" />
 
@@ -260,6 +277,7 @@
 	<copyField source="DOCSTRCT_*" dest="FACET_DOCSTRCT_*" />
 	<copyField source="YEAR" dest="FACET_YEAR" />
 	<copyField source="MD_*" dest="FACET_*" maxChars="10000" />
+	<copyField source="MD_*" dest="BOOST_*" />
 	<copyField source="MD2_*" dest="FACET_MD2_*" maxChars="10000" />
     <copyField source="MDNUM_*" dest="FACET_MDNUM_*" />
 	<copyField source="NE_*" dest="FACET_NE_*" maxChars="10000" />
@@ -440,6 +458,8 @@
         <fieldType name="text_general_rev" class="solr.TextField"
             positionIncrementGap="100">
             <analyzer type="index">
+                <charFilter class="solr.MappingCharFilterFactory"
+                    mapping="mapping-ISOLatin1Accent.txt" />
                 <tokenizer class="solr.StandardTokenizerFactory" />
                 <filter class="solr.StopFilterFactory" ignoreCase="true"
                     words="lang/stopwords.txt" />
@@ -447,18 +467,16 @@
                 <filter class="solr.ReversedWildcardFilterFactory"
                     withOriginal="true" maxPosAsterisk="3" maxPosQuestion="2"
                     maxFractionAsterisk="0.33" />
-                <charFilter class="solr.MappingCharFilterFactory"
-                    mapping="mapping-ISOLatin1Accent.txt" />
             </analyzer>
             <analyzer type="query">
+                <charFilter class="solr.MappingCharFilterFactory"
+                    mapping="mapping-ISOLatin1Accent.txt" />
                 <tokenizer class="solr.StandardTokenizerFactory" />
                 <filter class="solr.SynonymFilterFactory" synonyms="synonyms.txt"
                     ignoreCase="true" expand="true" />
                 <filter class="solr.StopFilterFactory" ignoreCase="true"
                     words="lang/stopwords.txt" />
                 <filter class="solr.LowerCaseFilterFactory" />
-                <charFilter class="solr.MappingCharFilterFactory"
-                    mapping="mapping-ISOLatin1Accent.txt" />
             </analyzer>
         </fieldType>
 
@@ -485,7 +503,7 @@
 				<filter class="solr.TrimFilterFactory" />
 			</analyzer>
 		</fieldType>
-
+		
     <dynamicField name="*_phon_en" type="phonetic_en"  indexed="true"  stored="true"/>
     <fieldType name="phonetic_en" stored="false" indexed="true" class="solr.TextField" >
       <analyzer>
@@ -535,31 +553,33 @@
 		<fieldType name="search_field_rev" class="solr.TextField"
 			positionIncrementGap="100">
 			<analyzer type="index">
-				<tokenizer class="solr.StandardTokenizerFactory" />
+                <charFilter class="solr.MappingCharFilterFactory"
+                    mapping="mapping-ISOLatin1Accent.txt" />
+				<tokenizer class="solr.PatternTokenizerFactory" pattern="[^A-Za-z0-9_:-]+" />
 				<filter class="solr.StopFilterFactory" ignoreCase="true"
 					words="lang/stopwords.txt" />
 				<filter class="solr.LowerCaseFilterFactory" />
 				<filter class="solr.ReversedWildcardFilterFactory"
 					withOriginal="true" maxPosAsterisk="3" maxPosQuestion="2"
 					maxFractionAsterisk="0.33" />
-				<charFilter class="solr.MappingCharFilterFactory"
-					mapping="mapping-ISOLatin1Accent.txt" />
 			</analyzer>
 			<analyzer type="query">
-				<tokenizer class="solr.StandardTokenizerFactory" />
+                <charFilter class="solr.MappingCharFilterFactory"
+                    mapping="mapping-ISOLatin1Accent.txt" />
+				<tokenizer class="solr.PatternTokenizerFactory" pattern="[^A-Za-z0-9_:-]+" />
 				<filter class="solr.SynonymFilterFactory" synonyms="synonyms.txt"
 					ignoreCase="true" expand="true" />
 				<filter class="solr.StopFilterFactory" ignoreCase="true"
 					words="lang/stopwords.txt" />
 				<filter class="solr.LowerCaseFilterFactory" />
-				<charFilter class="solr.MappingCharFilterFactory"
-					mapping="mapping-ISOLatin1Accent.txt" />
 			</analyzer>
 		</fieldType>
 
 		<fieldType name="search_field_rev_de" class="solr.TextField"
 			positionIncrementGap="100">
 			<analyzer type="index">
+                <charFilter class="solr.MappingCharFilterFactory"
+                    mapping="mapping-ISOLatin1Accent.txt" />
 				<tokenizer class="solr.StandardTokenizerFactory" />
 				<filter class="solr.StopFilterFactory" ignoreCase="true"
 					words="lang/stopwords_de.txt" />
@@ -568,10 +588,10 @@
 				<filter class="solr.ReversedWildcardFilterFactory"
 					withOriginal="true" maxPosAsterisk="3" maxPosQuestion="2"
 					maxFractionAsterisk="0.33" />
-				<charFilter class="solr.MappingCharFilterFactory"
-					mapping="mapping-ISOLatin1Accent.txt" />
 			</analyzer>
 			<analyzer type="query">
+                <charFilter class="solr.MappingCharFilterFactory"
+                    mapping="mapping-ISOLatin1Accent.txt" />
 				<tokenizer class="solr.StandardTokenizerFactory" />
 				<filter class="solr.SynonymFilterFactory" synonyms="synonyms.txt"
 					ignoreCase="true" expand="true" />
@@ -579,8 +599,6 @@
 					words="lang/stopwords_de.txt" />
 				<filter class="solr.LowerCaseFilterFactory" />
 				<filter class="solr.GermanStemFilterFactory" />
-				<charFilter class="solr.MappingCharFilterFactory"
-					mapping="mapping-ISOLatin1Accent.txt" />
 			</analyzer>
 		</fieldType>
 
